@@ -1,0 +1,37 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Download, FileUp, RotateCcw, Trash2, Type } from 'lucide-react';
+import { desktopBridge } from '@/platform/desktopBridge';
+import { useUiStore } from '@/stores/uiStore';
+import { BUILTIN_FONTS, TYPOGRAPHY_DEFAULT, WEB_FONT_CATALOG } from '@/lib/typographyEngine.js';
+
+const scales = [{label:'Compact',value:.9},{label:'Default',value:1},{label:'Comfortable',value:1.1},{label:'Large',value:1.2}];
+const weights = [{label:'Normal',value:400},{label:'Medium',value:500},{label:'Semibold',value:600},{label:'Bold',value:700}];
+export default function TypographyManager() {
+  const typography = useUiStore((s)=>s.typography); const setTypography = useUiStore((s)=>s.setTypography); const resetTypography = useUiStore((s)=>s.resetTypography);
+  const [localFonts,setLocalFonts] = useState([]); const [message,setMessage] = useState(''); const [busy,setBusy] = useState(false);
+  const bridge = desktopBridge();
+  const refresh = async()=>{ if (!bridge?.fonts) { setLocalFonts([]); return; } try { setLocalFonts(await bridge.fonts.list()); } catch { setLocalFonts([]); } };
+  useEffect(()=>{ void refresh(); },[]);
+  const current = useMemo(()=>[...BUILTIN_FONTS,...localFonts.map((f)=>({fontId:f.id,label:f.label,family:f.family,source:f.source}))].find((f)=>f.fontId===typography.fontId),[localFonts,typography.fontId]);
+  const apply = (font)=> setTypography({ fontId:font.fontId||font.id, label:font.label, family:font.family, source:font.source||'builtin' });
+  const verifyLocalFont = async(font)=>{
+    if(!bridge?.fonts)throw new Error('Desktop font bridge unavailable.');
+    const local=await bridge.fonts.get(font.id);
+    const face=new FontFace(local.family,`url(${local.dataUrl})`);
+    await face.load();
+    document.fonts.add(face);
+    return font;
+  };
+  const importFont = async()=>{ if(!bridge?.fonts){setMessage('Font import is available in the Electron desktop app.');return;} setBusy(true); try { const result=await bridge.fonts.importFile(); if(!result.cancelled&&result.font){ try{await verifyLocalFont(result.font);}catch(error){await bridge.fonts.remove(result.font.id).catch(()=>{});throw new Error(`Chromium rejected this font: ${error instanceof Error?error.message:'invalid font binary'}`);} await refresh(); apply({fontId:result.font.id,...result.font}); setMessage('Font imported, signature-checked, Chromium-validated, cached locally, and applied.'); } } catch(e){setMessage(e instanceof Error?e.message:'Font import failed.');} finally{setBusy(false);} };
+  const download = async(key)=>{ if(!bridge?.fonts){setMessage('Web-font download is available in the Electron desktop app.');return;} setBusy(true); try{ const font=await bridge.fonts.download(key); try{await verifyLocalFont(font);}catch(error){await bridge.fonts.remove(font.id).catch(()=>{});throw new Error(`Chromium rejected the downloaded font: ${error instanceof Error?error.message:'invalid font binary'}`);} await refresh(); apply({fontId:font.id,...font}); setMessage('Web font downloaded over HTTPS, signature-checked, Chromium-validated, cached locally, and applied.'); }catch(e){setMessage(e instanceof Error?e.message:'Web font download failed.');} finally{setBusy(false);} };
+  const rename = async(font)=>{ if(!bridge?.fonts)return; const label=window.prompt('Local display name',font.label); if(!label)return; try{await bridge.fonts.rename(font.id,label);await refresh();if(font.id===typography.fontId)setTypography({label});}catch(e){setMessage(e instanceof Error?e.message:'Rename failed.');} };
+  const remove = async(font)=>{ if(!bridge?.fonts)return; try{await bridge.fonts.remove(font.id);await refresh();if(font.id===typography.fontId)resetTypography();setMessage('Local font removed.');}catch(e){setMessage(e instanceof Error?e.message:'Remove failed.');} };
+  return <div className="typography-manager">
+    <section className="typography-preview"><span>TYPOGRAPHY PREVIEW</span><div style={{fontFamily:typography.family,fontWeight:typography.weight,fontSize:`calc(1rem * ${typography.scale})`}}><strong>WALLET</strong><p>The quick brown fox jumps over the lazy dog.</p><p>₹12,345.67</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p></div><small>Current font: {current?.label||typography.label}</small></section>
+    <section className="typography-controls"><div className="settings-card-heading"><strong>Built-in fonts</strong><Type size={19}/></div><div className="font-choice-grid">{BUILTIN_FONTS.map((font)=><button type="button" key={font.fontId} className={font.fontId===typography.fontId?'active':''} onClick={()=>apply(font)} style={{fontFamily:font.family}}><strong>{font.label}</strong><small>Safe local fallback stack</small></button>)}</div></section>
+    <section className="typography-controls"><strong>Application scale</strong><div className="font-segmented">{scales.map((option)=><button type="button" key={option.label} className={Math.abs(typography.scale - option.value)<.001?'active':''} onClick={()=>setTypography({scale:option.value})}>{option.label}</button>)}</div><label className="font-slider"><span>Advanced · {Math.round(typography.scale*100)}%</span><input type="range" min="85" max="125" step="1" value={Math.round(typography.scale*100)} onChange={(e)=>setTypography({scale:Number(e.target.value)/100})}/></label><strong>Weight</strong><div className="font-segmented">{weights.map((option)=><button type="button" key={option.value} className={typography.weight===option.value?'active':''} onClick={()=>setTypography({weight:option.value})}>{option.label}</button>)}</div></section>
+    <section className="typography-controls"><div className="settings-card-heading"><strong>Imported fonts</strong><button type="button" disabled={busy} onClick={()=>void importFont()}><FileUp size={15}/>Import font file</button></div><p className="font-safety-note">Accepted desktop imports: WOFF2, WOFF, TTF and OTF. WALLET validates extension, size, binary signature and Chromium FontFace loading before use.</p><div className="local-font-list">{localFonts.map((font)=><article key={font.id}><div><strong>{font.label}</strong><small>{font.source} · {font.format?.toUpperCase()} · {Math.max(1,Math.round(font.size/1024))} KB</small></div><button onClick={()=>apply({fontId:font.id,...font})}>Apply</button><button onClick={()=>void rename(font)}>Rename</button><button aria-label={`Remove ${font.label}`} onClick={()=>void remove(font)}><Trash2 size={14}/></button></article>)}{!localFonts.length&&<small>No imported or downloaded fonts are cached on this device.</small>}</div></section>
+    <section className="typography-controls"><div className="settings-card-heading"><strong>Optional web font catalog</strong><Download size={18}/></div><p className="font-safety-note">Only the WALLET allowlist is supported. Metadata and WOFF2 binaries use HTTPS and are cached to Electron userData; remote CSS is never injected into the renderer.</p><div className="font-choice-grid">{WEB_FONT_CATALOG.map((font)=><button type="button" disabled={busy} key={font.id} onClick={()=>void download(font.id)}><strong>{font.label}</strong><small>Download & validate</small></button>)}</div></section>
+    <div className="typography-reset"><button type="button" onClick={()=>{resetTypography();setMessage('Typography reset to WALLET Default.');}}><RotateCcw size={15}/>Reset typography</button>{message&&<span>{message}</span>}</div>
+  </div>;
+}

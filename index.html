@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="00-obsidian-gold" data-tone="dark" data-theme-locked="true" data-theme-selection="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="WALLET financial dashboard" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:* https://open.er-api.com https://api.frankfurter.dev https://query1.finance.yahoo.com https://api.worldbank.org; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <title>WALLET</title>
+    <style>
+      #wallet-bootstrap-status{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#0b0b0b;color:#f5f5f5;font:500 13px/1.5 Inter,Segoe UI,sans-serif;letter-spacing:.02em}
+      #wallet-bootstrap-status>div{display:grid;justify-items:center;gap:12px;padding:24px;text-align:center}
+      #wallet-bootstrap-status i{width:34px;height:34px;border-radius:50%;border:2px solid #3d3421;border-top-color:#d8b463;animation:walletBootSpin .9s linear infinite}
+      @keyframes walletBootSpin{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){#wallet-bootstrap-status i{animation:none;border-top-color:#d8b463}}
+    </style>
+    <script>
+      window.__walletRendererError=false;
+      function walletBootFail(){window.__walletRendererError=true;var n=document.querySelector('[data-wallet-bootstrap-text]');if(n)n.textContent='WALLET renderer failed to start. Check the startup terminal.';}
+      window.addEventListener('error',walletBootFail);
+      window.addEventListener('unhandledrejection',walletBootFail);
+    </script>
+  </head>
+  <body>
+    <div id="wallet-bootstrap-status" aria-live="polite"><div><i aria-hidden="true"></i><span data-wallet-bootstrap-text>Starting WALLET…</span></div></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

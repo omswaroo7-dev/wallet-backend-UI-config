@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32-x64",
+  "product": "WALLET",
+  "electronBundled": true,
+  "nodeBundled": true,
+  "guardianBundled": true,
+  "guardianExecution": "electron-run-as-node",
+  "sqliteProvider": "node:sqlite",
+  "ggufRuntime": {
+    "provider": "llama.cpp",
+    "binary": "native/win32-x64/llama/llama-server.exe",
+    "bind": "127.0.0.1",
+    "externalModelDirectory": "userData/Wallet GGUF",
+    "systemRuntimeRequired": false
+  },
+  "cameraProvider": "electron-chromium-mediaDevices",
+  "archiveProvider": "electron-dialog-and-fs-main-process",
+  "systemDependencies": []
+}

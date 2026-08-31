@@ -1,0 +1,231 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-08-31T00:00:00.000Z",
+  "description": "WALLET Frontend-to-Backend Contract Map documenting UI domains, endpoints, DTO shapes, and backend implementation status.",
+  "contracts": [
+    {
+      "uiFeature": "Health & System Status",
+      "backendDomain": "system",
+      "expectedEndpoint": "GET /api/v1/health",
+      "requestType": "none",
+      "responseType": "{ status: string, timestamp: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Readiness Check",
+      "backendDomain": "system",
+      "expectedEndpoint": "GET /api/v1/ready",
+      "requestType": "none",
+      "responseType": "{ status: string, database: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Current User Profile",
+      "backendDomain": "users",
+      "expectedEndpoint": "GET /api/v1/me",
+      "requestType": "none",
+      "responseType": "{ userId: string, accountId: string, email: string, phone?: string, fullName: string, avatarUrl?: string, createdAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Wallet Summary & Balance",
+      "backendDomain": "wallets",
+      "expectedEndpoint": "GET /api/v1/wallet",
+      "requestType": "none",
+      "responseType": "{ walletId: string, currency: string, availableBalanceMinor: number, pendingBalanceMinor: number, reservedBalanceMinor: number, starterCredit?: { amountMinor: number, currency: string, status: string }, updatedAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Wallet List",
+      "backendDomain": "wallets",
+      "expectedEndpoint": "GET /api/v1/wallets",
+      "requestType": "none",
+      "responseType": "{ data: WalletSummary[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Wallet Balance Details",
+      "backendDomain": "wallets",
+      "expectedEndpoint": "GET /api/v1/wallets/:walletId/balance",
+      "requestType": "none",
+      "responseType": "{ walletId: string, currency: string, availableBalanceMinor: number, pendingBalanceMinor: number, reservedBalanceMinor: number }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Activity & Transaction History",
+      "backendDomain": "transactions",
+      "expectedEndpoint": "GET /api/v1/transactions",
+      "requestType": "QueryParams: { limit?: number, cursor?: string, status?: string, type?: string, currency?: string }",
+      "responseType": "{ data: Transaction[], nextCursor?: string, hasMore: boolean }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Transaction Detail",
+      "backendDomain": "transactions",
+      "expectedEndpoint": "GET /api/v1/transactions/:transactionId",
+      "requestType": "none",
+      "responseType": "TransactionDetail",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Recipient Resolution",
+      "backendDomain": "recipients",
+      "expectedEndpoint": "POST /api/v1/recipients/resolve",
+      "requestType": "{ query: string }",
+      "responseType": "{ recipientId: string, displayName: string, avatarUrl?: string, identifierMasked: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Payment Quote",
+      "backendDomain": "payments",
+      "expectedEndpoint": "POST /api/v1/payments/quote",
+      "requestType": "{ recipientId: string, amountMinor: number, currency: string, paymentSourceId?: string }",
+      "responseType": "{ quoteId: string, amountMinor: number, feeMinor: number, totalMinor: number, currency: string, expiresAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Prepare Payment Intent",
+      "backendDomain": "payments",
+      "expectedEndpoint": "POST /api/v1/payments/prepare",
+      "requestType": "{ recipientId: string, amountMinor: number, currency: string, note?: string, paymentSourceId?: string, quoteId?: string }",
+      "responseType": "{ paymentId: string, status: string, requiresAuthorization: boolean }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Authorize Payment",
+      "backendDomain": "payments",
+      "expectedEndpoint": "POST /api/v1/payments/:paymentId/authorize",
+      "requestType": "{ authorizationGrantId: string }",
+      "responseType": "{ paymentId: string, status: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Submit / Send Payment",
+      "backendDomain": "payments",
+      "expectedEndpoint": "POST /api/v1/payments",
+      "requestType": "Header: Idempotency-Key. Body: { recipientId: string, amountMinor: number, currency: string, note?: string, paymentSourceId?: string, quoteId?: string }",
+      "responseType": "{ paymentId: string, transactionId: string, status: string, amountMinor: number, currency: string, createdAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Submit Payment Intent",
+      "backendDomain": "payments",
+      "expectedEndpoint": "POST /api/v1/payments/:paymentId/submit",
+      "requestType": "Header: Idempotency-Key",
+      "responseType": "{ paymentId: string, transactionId: string, status: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Money Request Creation",
+      "backendDomain": "money-requests",
+      "expectedEndpoint": "POST /api/v1/money-requests",
+      "requestType": "Header: Idempotency-Key. Body: { recipientId: string, amountMinor: number, currency: string, note?: string }",
+      "responseType": "{ requestId: string, status: string, amountMinor: number, currency: string, createdAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Pay Money Request",
+      "backendDomain": "money-requests",
+      "expectedEndpoint": "POST /api/v1/money-requests/:id/pay",
+      "requestType": "Header: Idempotency-Key",
+      "responseType": "{ requestId: string, status: string, paymentId: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Cancel Money Request",
+      "backendDomain": "money-requests",
+      "expectedEndpoint": "POST /api/v1/money-requests/:id/cancel",
+      "requestType": "none",
+      "responseType": "{ requestId: string, status: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Merchant Orders",
+      "backendDomain": "orders",
+      "expectedEndpoint": "POST /api/v1/orders",
+      "requestType": "{ merchantId: string, amountMinor: number, currency: string, items: OrderItem[] }",
+      "responseType": "{ orderId: string, status: string, totalMinor: number, currency: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Order Capture",
+      "backendDomain": "orders",
+      "expectedEndpoint": "POST /api/v1/orders/:id/capture",
+      "requestType": "Header: Idempotency-Key",
+      "responseType": "{ orderId: string, paymentId: string, status: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Payment Refunds",
+      "backendDomain": "refunds",
+      "expectedEndpoint": "POST /api/v1/refunds",
+      "requestType": "Header: Idempotency-Key. Body: { paymentId: string, amountMinor: number, reason?: string }",
+      "responseType": "{ refundId: string, paymentId: string, amountMinor: number, status: string, createdAt: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Payment Methods List",
+      "backendDomain": "payment-methods",
+      "expectedEndpoint": "GET /api/v1/payment-methods",
+      "requestType": "none",
+      "responseType": "{ data: PaymentMethod[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Subscriptions List",
+      "backendDomain": "subscriptions",
+      "expectedEndpoint": "GET /api/v1/subscriptions",
+      "requestType": "none",
+      "responseType": "{ data: Subscription[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Subscription Cancel",
+      "backendDomain": "subscriptions",
+      "expectedEndpoint": "POST /api/v1/subscriptions/:id/cancel",
+      "requestType": "none",
+      "responseType": "{ subscriptionId: string, status: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Resolution Center Disputes List",
+      "backendDomain": "disputes",
+      "expectedEndpoint": "GET /api/v1/disputes",
+      "requestType": "none",
+      "responseType": "{ data: Dispute[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Developer API Credentials",
+      "backendDomain": "developer",
+      "expectedEndpoint": "GET /api/v1/developer/credentials",
+      "requestType": "none",
+      "responseType": "{ data: ApiCredential[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Create API Credential",
+      "backendDomain": "developer",
+      "expectedEndpoint": "POST /api/v1/developer/credentials",
+      "requestType": "{ name: string, scopes: string[] }",
+      "responseType": "{ credential: ApiCredential, secretPlaintext: string }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Webhooks Management",
+      "backendDomain": "webhooks",
+      "expectedEndpoint": "GET /api/v1/webhooks",
+      "requestType": "none",
+      "responseType": "{ data: WebhookEndpoint[] }",
+      "implementationState": "IMPLEMENTED"
+    },
+    {
+      "uiFeature": "Create Webhook Endpoint",
+      "backendDomain": "webhooks",
+      "expectedEndpoint": "POST /api/v1/webhooks",
+      "requestType": "{ url: string, subscribedEvents: string[] }",
+      "responseType": "WebhookEndpoint",
+      "implementationState": "IMPLEMENTED"
+    }
+  ]
+}
