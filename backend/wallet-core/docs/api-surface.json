@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "basePath": "/api/v1",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "purpose": "Process health check",
+      "actorScope": "public",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "purpose": "PostgreSQL database readiness check",
+      "actorScope": "public",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "purpose": "Current user profile information",
+      "actorScope": "user:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/wallet",
+      "purpose": "Primary wallet summary and balance",
+      "actorScope": "wallet:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/wallets",
+      "purpose": "List all account wallets",
+      "actorScope": "wallet:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/wallets/:walletId/balance",
+      "purpose": "Specific wallet balance details",
+      "actorScope": "wallet:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/transactions",
+      "purpose": "Cursor-paginated transaction history",
+      "actorScope": "payments:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/transactions/:transactionId",
+      "purpose": "Transaction detail by ID",
+      "actorScope": "payments:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/recipients/resolve",
+      "purpose": "Safe recipient resolution",
+      "actorScope": "payments:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/payments/quote",
+      "purpose": "Short-lived payment quote calculation",
+      "actorScope": "payments:read",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/payments/prepare",
+      "purpose": "Prepare payment intent",
+      "actorScope": "payments:create",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/payments",
+      "purpose": "Prepare and submit payment atomically",
+      "actorScope": "payments:create",
+      "idempotencyRequired": true,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/payments/:id/submit",
+      "purpose": "Submit prepared payment intent",
+      "actorScope": "payments:create",
+      "idempotencyRequired": true,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "purpose": "Create merchant order",
+      "actorScope": "payments:create",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/orders/:id/capture",
+      "purpose": "Capture authorized merchant order",
+      "actorScope": "payments:create",
+      "idempotencyRequired": true,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/refunds",
+      "purpose": "Issue full or partial refund",
+      "actorScope": "refunds:create",
+      "idempotencyRequired": true,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/developer/credentials",
+      "purpose": "List developer API credentials",
+      "actorScope": "webhooks:manage",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/developer/credentials",
+      "purpose": "Generate 256-bit API credential",
+      "actorScope": "webhooks:manage",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/webhooks",
+      "purpose": "List account webhook endpoints",
+      "actorScope": "webhooks:manage",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/webhooks",
+      "purpose": "Register SSRF-protected webhook endpoint",
+      "actorScope": "webhooks:manage",
+      "idempotencyRequired": false,
+      "implementationStatus": "IMPLEMENTED"
+    }
+  ]
+}

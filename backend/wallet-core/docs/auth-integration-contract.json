@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "description": "Integration boundary describing the trusted identity and authorization context expected by WALLET Core from Gateway/Modules 2 & 3.",
+  "actorContext": {
+    "userId": "usr_...",
+    "accountId": "acct_...",
+    "walletId": "wal_...",
+    "assuranceLevel": 2,
+    "scopes": [
+      "wallet:read",
+      "payments:create",
+      "payments:read",
+      "refunds:create",
+      "subscriptions:manage",
+      "webhooks:manage"
+    ],
+    "environment": "test"
+  },
+  "rules": [
+    "WALLET Core receives ActorContext from a trusted auth gateway or identity verifier.",
+    "WALLET Core NEVER processes raw OTPs, SMS codes, or Gmail app passwords directly.",
+    "Changing credentials or sessions MUST NOT alter wallet ownership or balance history."
+  ]
+}

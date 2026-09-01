@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "algorithm": "HMAC-SHA256",
+  "headers": {
+    "signatureHeader": "X-Wallet-Signature",
+    "timestampHeader": "X-Wallet-Timestamp"
+  },
+  "signingPayloadFormat": "{timestamp}.{jsonBody}",
+  "replayWindowSeconds": 300,
+  "ssrfPolicy": {
+    "protocol": "HTTPS required in live environment",
+    "dnsResolution": "Mandatory prior to connection",
+    "blockedDestinations": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "169.254.0.0/16",
+      "::1",
+      "localhost"
+    ]
+  }
+}

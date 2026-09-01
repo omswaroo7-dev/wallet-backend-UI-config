@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "states": [
+    "CREATED",
+    "REQUIRES_AUTHORIZATION",
+    "AUTHORIZED",
+    "SUBMITTED",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "PARTIALLY_REFUNDED",
+    "REFUNDED"
+  ],
+  "terminalStates": [
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "REFUNDED"
+  ],
+  "ledgerPostingTransitions": [
+    {
+      "from": "CREATED",
+      "to": "COMPLETED",
+      "ledgerEffect": "DEBIT_SENDER_CASH_CREDIT_RECIPIENT_CASH"
+    },
+    {
+      "from": "AUTHORIZED",
+      "to": "COMPLETED",
+      "ledgerEffect": "DEBIT_SENDER_CASH_CREDIT_RECIPIENT_CASH"
+    }
+  ],
+  "allowedTransitions": {
+    "CREATED": ["REQUIRES_AUTHORIZATION", "AUTHORIZED", "SUBMITTED", "COMPLETED", "FAILED", "CANCELLED"],
+    "REQUIRES_AUTHORIZATION": ["AUTHORIZED", "FAILED", "CANCELLED"],
+    "AUTHORIZED": ["SUBMITTED", "COMPLETED", "FAILED", "CANCELLED"],
+    "SUBMITTED": ["COMPLETED", "FAILED"],
+    "COMPLETED": ["PARTIALLY_REFUNDED", "REFUNDED"],
+    "PARTIALLY_REFUNDED": ["PARTIALLY_REFUNDED", "REFUNDED"]
+  }
+}
