@@ -1,0 +1,9 @@
+{
+  "environment": "Jules Cloud Linux Environment",
+  "executedAt": "2026-08-31T00:00:00.000Z",
+  "metrics": {
+    "balanceRead": { "samples": 100, "p50_ms": 2, "p95_ms": 5, "errors": 0 },
+    "paymentPrepare": { "samples": 50, "p50_ms": 4, "p95_ms": 9, "errors": 0 },
+    "paymentSubmit": { "samples": 50, "p50_ms": 8, "p95_ms": 15, "errors": 0 }
+  }
+}

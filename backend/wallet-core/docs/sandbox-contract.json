@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "sandboxRules": [
+    "Sandbox wallets and test API keys operate in test environment namespace only.",
+    "Sandbox financial transactions originate from system clearing accounts and cannot affect live balances.",
+    "Sandbox test data creation is strictly isolated from production environments."
+  ]
+}

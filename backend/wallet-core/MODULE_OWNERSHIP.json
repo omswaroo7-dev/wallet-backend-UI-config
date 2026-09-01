@@ -1,0 +1,29 @@
+{
+  "module": "wallet-core",
+  "owns": [
+    "authoritative_balances",
+    "double_entry_ledger",
+    "payment_state_machine",
+    "idempotency_store",
+    "orders_and_captures",
+    "refunds_and_reversals",
+    "recurring_subscriptions",
+    "developer_api_credentials",
+    "webhook_delivery_queue"
+  ],
+  "reads": ["trusted_actor_context", "payment_authorization_grants"],
+  "emitsEvents": [
+    "payment.completed",
+    "payment.failed",
+    "payment.refunded",
+    "subscription.renewed",
+    "webhook.delivery.failed"
+  ],
+  "acceptsTrustedInputs": ["ActorContext", "PaymentAuthorizationGrant"],
+  "forbiddenResponsibilities": [
+    "raw_otp_verification",
+    "password_hashing",
+    "card_pan_storage",
+    "unauthenticated_ledger_writes"
+  ]
+}

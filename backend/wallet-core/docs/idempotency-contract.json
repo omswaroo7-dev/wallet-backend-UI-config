@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "requiredRoutes": ["/api/v1/payments", "/api/v1/payments/:id/submit", "/api/v1/orders/:id/capture", "/api/v1/refunds"],
+  "idempotencyHeader": "Idempotency-Key",
+  "retentionHours": 24,
+  "mismatchPolicy": "REJECT_WITH_CONFLICT"
+}

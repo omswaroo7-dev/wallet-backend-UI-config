@@ -1,0 +1,22 @@
+{
+  "roadmap": {
+    "P0": [
+      { "task": "API Gateway setup & service-to-service authentication", "status": "PENDING" },
+      { "task": "Distributed Redis rate limiting for edge routes", "status": "PENDING" },
+      { "task": "Production environment config & secret manager integration", "status": "PENDING" }
+    ],
+    "P1": [
+      { "task": "Module 2 (Mobile OTP) identity verification service integration", "status": "PENDING" },
+      { "task": "Module 3 (Gmail OTP) identity verification service integration", "status": "PENDING" },
+      { "task": "PaymentAuthorizationGrant issuer service", "status": "PENDING" }
+    ],
+    "P2": [
+      { "task": "Real bank ACH / card acquiring provider rail adapters", "status": "PENDING" },
+      { "task": "Merchant settlement reconciliation workers", "status": "PENDING" }
+    ],
+    "P3": [
+      { "task": "High availability worker clustering", "status": "PENDING" },
+      { "task": "Prometheus/Grafana observability exporter", "status": "PENDING" }
+    ]
+  }
+}

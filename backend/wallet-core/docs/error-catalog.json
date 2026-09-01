@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "errors": [
+    { "code": "VALIDATION_ERROR", "httpStatus": 400, "retryable": false },
+    { "code": "INSUFFICIENT_FUNDS", "httpStatus": 400, "retryable": false },
+    { "code": "FORBIDDEN", "httpStatus": 403, "retryable": false },
+    { "code": "NOT_FOUND", "httpStatus": 404, "retryable": false },
+    { "code": "CONFLICT", "httpStatus": 409, "retryable": false },
+    { "code": "SERVER_ERROR", "httpStatus": 500, "retryable": true }
+  ]
+}

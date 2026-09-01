@@ -1,0 +1,14 @@
+{
+  "module": "wallet-core",
+  "handoffTarget": "Replit Agent",
+  "apiVersion": "v1",
+  "financialCoreFrozen": true,
+  "authentication": "deferred",
+  "mobileOtp": "future-module-2",
+  "gmailOtp": "future-module-3",
+  "database": "postgresql",
+  "ledger": "double-entry",
+  "money": "integer-minor-units",
+  "readyForArchitecturalExtension": true,
+  "executedAt": "2026-08-31T00:00:00.000Z"
+}

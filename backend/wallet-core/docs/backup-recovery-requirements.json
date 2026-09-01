@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "status": "PRODUCTION_IMPLEMENTATION_DEFERRED",
+  "requirements": [
+    "PostgreSQL point-in-time recovery (PITR) WAL archiving",
+    "Encrypted daily logical database dumps",
+    "Automated quarterly backup restore verification tests"
+  ]
+}

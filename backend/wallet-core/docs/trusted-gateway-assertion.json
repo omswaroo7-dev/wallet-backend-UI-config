@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "issuer": "wallet-api-gateway",
+  "assertionSchema": {
+    "userId": "usr_...",
+    "accountId": "acct_...",
+    "walletId": "wal_...",
+    "assuranceLevel": 2,
+    "scopes": ["payments:create", "wallet:read"],
+    "issuedAt": "2026-08-31T00:00:00.000Z",
+    "expiresAt": "2026-08-31T01:00:00.000Z"
+  },
+  "trustRules": [
+    "WALLET Core receives trusted assertion from Gateway layer.",
+    "Unauthenticated client requests MUST NOT supply raw assertions directly."
+  ]
+}

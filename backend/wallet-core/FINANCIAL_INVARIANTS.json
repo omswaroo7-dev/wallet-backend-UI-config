@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "invariants": [
+    {
+      "id": "ledger_is_source_of_truth",
+      "description": "Double-entry ledger entries and transactions are the single authoritative source of truth for all wallet balances.",
+      "enforcedBy": ["database", "service", "test"],
+      "test": "backend/wallet-core/tests/ledger.test.ts"
+    },
+    {
+      "id": "money_uses_integer_minor_units",
+      "description": "All monetary amounts across APIs, domain services, and database tables use integer minor units (e.g., 1000 = $10.00 USD).",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/payment.test.ts"
+    },
+    {
+      "id": "posted_ledger_transactions_balance_to_zero",
+      "description": "Every posted financial transaction requires SUM(ledger_entries.amount_minor) == 0 per transaction.",
+      "enforcedBy": ["database", "service", "test"],
+      "test": "backend/wallet-core/tests/ledger.test.ts"
+    },
+    {
+      "id": "currencies_do_not_balance_against_each_other",
+      "description": "Double-entry entries for one transaction must share the same ISO currency code.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/ledger.test.ts"
+    },
+    {
+      "id": "posted_ledger_entries_are_immutable",
+      "description": "PostgreSQL trigger prohibits UPDATE or DELETE on posted ledger_entries records.",
+      "enforcedBy": ["database", "test"],
+      "test": "backend/wallet-core/tests/ledger.test.ts"
+    },
+    {
+      "id": "financial_history_is_corrected_with_compensating_entries",
+      "description": "Accounting corrections and refunds produce new compensating transactions rather than editing existing records.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/orders-refunds.test.ts"
+    },
+    {
+      "id": "wallets_cannot_overspend",
+      "description": "Pessimistic database row locking (SELECT ... FOR UPDATE) prevents wallet available balance from dropping below zero.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/concurrency.test.ts"
+    },
+    {
+      "id": "mutation_requests_are_idempotent_where_required",
+      "description": "Mutations with Idempotency-Key headers persist request hashes and return cached responses on retries.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/payment.test.ts"
+    },
+    {
+      "id": "wallet_locks_are_acquired_deterministically",
+      "description": "Wallet row locks are acquired in sorted wallet ID order to eliminate deadlock conditions.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/concurrency.test.ts"
+    },
+    {
+      "id": "refund_total_cannot_exceed_capture",
+      "description": "Cumulative refund amount for a payment cannot exceed the original captured payment total.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/orders-refunds.test.ts"
+    },
+    {
+      "id": "financial_transaction_and_outbox_event_are_atomic",
+      "description": "Financial state mutations and corresponding outbox event rows commit atomically inside the same DB transaction.",
+      "enforcedBy": ["service", "test"],
+      "test": "backend/wallet-core/tests/worker.test.ts"
+    },
+    {
+      "id": "authentication_modules_cannot_write_ledger",
+      "description": "Future Auth/OTP modules receive read/verify authority only and must never write directly to ledger tables.",
+      "enforcedBy": ["architecture"],
+      "test": "backend/wallet-core/tests/security.test.ts"
+    },
+    {
+      "id": "Wallet_AI_cannot_write_ledger",
+      "description": "AI analysis and reasoning tools operate read-only over permitted views and cannot mutate balances or ledger entries.",
+      "enforcedBy": ["architecture"],
+      "test": "backend/wallet-core/tests/security.test.ts"
+    },
+    {
+      "id": "Guardian_cannot_write_ledger",
+      "description": "Local Guardian intelligence service has local SQLite cache authority only and cannot execute backend ledger writes.",
+      "enforcedBy": ["architecture"],
+      "test": "backend/wallet-core/tests/security.test.ts"
+    }
+  ]
+}

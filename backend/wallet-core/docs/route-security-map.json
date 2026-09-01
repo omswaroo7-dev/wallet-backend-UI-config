@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "routes": [
+    { "path": "/health", "classification": "PUBLIC" },
+    { "path": "/ready", "classification": "PUBLIC" },
+    { "path": "/api/v1/health", "classification": "PUBLIC" },
+    { "path": "/api/v1/ready", "classification": "PUBLIC" },
+    { "path": "/api/v1/me", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/wallet", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/wallets", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/wallets/:walletId/balance", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/transactions", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/transactions/:transactionId", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/recipients/resolve", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/payments/quote", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/payments/prepare", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/payments", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/payments/:id/submit", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/orders", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/orders/:id/capture", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/refunds", "classification": "AUTHENTICATED_USER" },
+    { "path": "/api/v1/developer/credentials", "classification": "DEVELOPER_API" },
+    { "path": "/api/v1/webhooks", "classification": "DEVELOPER_API" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "testSuites": [
+    { "name": "Ledger Engine & Invariants", "file": "tests/ledger.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/ledger.test.ts" },
+    { "name": "Core Payment & Idempotency", "file": "tests/payment.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/payment.test.ts" },
+    { "name": "Orders, Refunds & Reversals", "file": "tests/orders-refunds.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/orders-refunds.test.ts" },
+    { "name": "Subscriptions & Workers", "file": "tests/worker.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/worker.test.ts" },
+    { "name": "Developer Keys & Webhooks", "file": "tests/developer.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/developer.test.ts" },
+    { "name": "IDOR / BOLA Security", "file": "tests/idor.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/idor.test.ts" },
+    { "name": "PostgreSQL Concurrency", "file": "tests/concurrency.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/concurrency.test.ts" },
+    { "name": "Security & Production Guards", "file": "tests/security.test.ts", "usesRealPostgres": true, "command": "npx vitest run tests/security.test.ts" }
+  ]
+}

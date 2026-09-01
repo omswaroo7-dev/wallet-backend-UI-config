@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "redactedFields": [
+    "authorization",
+    "x-api-key",
+    "secretPlaintext",
+    "secretHash",
+    "otp",
+    "password",
+    "pin",
+    "cvv",
+    "cardNumber",
+    "databaseUrl"
+  ]
+}

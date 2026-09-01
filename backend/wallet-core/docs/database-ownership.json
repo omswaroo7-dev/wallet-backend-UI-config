@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "tables": [
+    {
+      "table": "users",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-service"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "accounts",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-service"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "wallets",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-ledger-engine"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "ledger_accounts",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-ledger-engine"],
+      "immutableAfterPosting": true
+    },
+    {
+      "table": "transactions",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-ledger-engine"],
+      "immutableAfterPosting": true
+    },
+    {
+      "table": "ledger_entries",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-ledger-engine"],
+      "immutableAfterPosting": true
+    },
+    {
+      "table": "payment_intents",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-payment-engine"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "payment_authorizations",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-payment-engine"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "refunds",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-refund-service"],
+      "immutableAfterPosting": true
+    },
+    {
+      "table": "reversals",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-reversal-service"],
+      "immutableAfterPosting": true
+    },
+    {
+      "table": "api_credentials",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-developer-service"],
+      "immutableAfterPosting": false
+    },
+    {
+      "table": "webhook_deliveries",
+      "owner": "wallet-core",
+      "writeAuthority": ["wallet-core-webhook-service"],
+      "immutableAfterPosting": false
+    }
+  ]
+}
