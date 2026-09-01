@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "moneyRepresentation": "INTEGER_MINOR_UNITS",
+  "fieldNaming": "amountMinor",
+  "currencyStandard": "ISO_4217",
+  "floatingPointProhibited": true
+}

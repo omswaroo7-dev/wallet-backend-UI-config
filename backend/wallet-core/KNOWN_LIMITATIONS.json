@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "limitations": [
+    "External banking rails (ACH/FedNow/Cards) use deterministic Sandbox adapters in Module 1.",
+    "User authentication (Mobile OTP / Gmail OTP) is intentionally deferred to Modules 2 & 3.",
+    "Distributed rate limiting requires external Redis instance in production.",
+    "Production database backup/PITR procedures are deferred to production deployment."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "name": "wallet",
+  "version": "7.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WALLET payment UI with server-authoritative financial state and lightweight local Guardian intelligence.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "dev:demo": "node scripts/start-demo.mjs",
+    "build": "npm run typecheck && npm run guardian:build && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:all": "npm run audit:secrets && npm run verify:static && npm run audit:ui-surfaces && npm run audit:ui-preview && npm run verify:windows-starter && npm run audit:lifecycle && npm run audit:security && npm run audit:desktop && npm run audit:self-contained && npm run audit:painpoints && npm run audit:recovery && npm run audit:autopay && npm run test:autopay && npm run test:ui-control && npm run test:gguf && npm run test:spending && npm run test:monthly && npm run test:recovery && npm run typecheck && npm run guardian:test && npm run test && vite build",
+    "audit:secrets": "node scripts/secret-audit.mjs",
+    "verify:static": "node scripts/static-verify.mjs",
+    "audit:rigging": "node scripts/static-verify.mjs",
+    "dev:wallet": "npm run electron:dev",
+    "guardian:build": "tsc -p guardian/tsconfig.json",
+    "guardian:test": "npm run guardian:build && node --test guardian/dist/tests/*.test.js",
+    "guardian:test:source": "node --experimental-strip-types --test guardian/tests/*.test.ts",
+    "guardian:start": "node guardian/dist/src/main.js",
+    "test:ui-control": "node --experimental-strip-types scripts/ui-control-selftest.mjs",
+    "guardian:test:live": "node --experimental-strip-types scripts/guardian-live-research.mjs",
+    "verify:guardian": "npm run guardian:test",
+    "audit:security": "node scripts/guardian-security-audit.mjs",
+    "verify:frontend-release": "node scripts/frontend-release-audit.mjs",
+    "verify:windows-starter": "node scripts/windows-starter-audit.mjs",
+    "electron:dev": "npm run guardian:build && node scripts/electron-dev.mjs",
+    "electron:build": "npm run release:windows",
+    "test:gguf": "node --test tests/gguf-manager.test.mjs",
+    "test:spending": "node --experimental-strip-types --test tests/spending-intelligence.test.ts",
+    "test:monthly": "node --experimental-strip-types --test tests/monthly-date.test.ts tests/monthly-archive.test.ts",
+    "audit:desktop": "node scripts/desktop-security-audit.mjs",
+    "prepare:native-runtime": "node scripts/prepare-native-runtime.mjs",
+    "audit:self-contained": "node scripts/runtime-self-contained-audit.mjs",
+    "verify:packaged-runtime": "node scripts/verify-packaged-runtime.mjs",
+    "test:clean-runtime": "node scripts/runtime-clean-machine-smoke.mjs",
+    "release:windows": "node scripts/release-windows.mjs",
+    "audit:painpoints": "node scripts/painpoint-advantage-audit.mjs",
+    "test:recovery": "node --experimental-strip-types --test tests/payment-recovery.test.ts",
+    "audit:recovery": "node scripts/payment-recovery-audit.mjs",
+    "test:autopay": "node --test tests/autopay-scheduler.test.mjs tests/autopay-host.test.mjs",
+    "audit:autopay": "node scripts/autopay-audit.mjs",
+    "doctor": "node scripts/wallet-bootstrap.mjs doctor",
+    "dependency:report": "node scripts/dependency-report.mjs",
+    "audit:ui-surfaces": "node scripts/ui-surface-audit.mjs",
+    "repair": "node scripts/wallet-bootstrap.mjs repair",
+    "verify:start": "node scripts/wallet-bootstrap.mjs verify",
+    "audit:ui-preview": "node scripts/ui-preview-audit.mjs",
+    "test:ui-next": "node --test tests/ui-next.test.mjs",
+    "audit:ui-next": "node scripts/ui-next-audit.mjs",
+    "audit:gost-final": "node scripts/gost-final-deep-audit.mjs",
+    "audit:connection-preview": "node scripts/connection-preview-audit.mjs",
+    "test:connection-preview": "node --experimental-strip-types --test tests/connection-preview-state.test.mjs",
+    "test:first-launch": "node --test tests/vite-renderer-warmup.test.mjs",
+    "release:portable": "node scripts/release-windows.mjs --portable",
+    "audit:lifecycle": "node scripts/dev-session-lifecycle-audit.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8",
+    "@types/node": "^22.10.0",
+    "electron": "^35.0.0",
+    "electron-builder": "26.15.3"
+  },
+  "main": "electron/main.mjs",
+  "build": {
+    "appId": "com.wallet.desktop",
+    "productName": "WALLET",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "runtime/*.mjs",
+      "package.json",
+      "LICENSE.txt"
+    ],
+    "extraResources": [
+      {
+        "from": "guardian/dist/src",
+        "to": "guardian/src",
+        "filter": [
+          "**/*.js"
+        ]
+      },
+      {
+        "from": "Wallet GGUF/model-manifest.json",
+        "to": "seed-model/model-manifest.json"
+      },
+      {
+        "from": "runtime/native/win32-x64/llama",
+        "to": "native/win32-x64/llama",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "runtime/runtime-manifest.json",
+        "to": "runtime-meta/runtime-manifest.json"
+      },
+      {
+        "from": "runtime/runtime-dependencies.json",
+        "to": "runtime-meta/runtime-dependencies.json"
+      },
+      {
+        "from": "runtime/native-runtime-source.json",
+        "to": "runtime-meta/native-runtime-source.json"
+      },
+      {
+        "from": "public/assets/wallet-icon.png",
+        "to": "assets/wallet-icon.png"
+      }
+    ],
+    "directories": {
+      "output": "desktop-dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WALLET-${arch}-Setup.${ext}",
+      "requestedExecutionLevel": "asInvoker",
+      "icon": "build/installer/wallet.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "license": "LICENSE.txt",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "include": "build/installer/installer.nsh",
+      "installerIcon": "build/installer/wallet.ico",
+      "uninstallerIcon": "build/installer/wallet.ico",
+      "installerSidebar": "build/installer/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installer/uninstallerSidebar.bmp",
+      "installerHeader": "build/installer/installerHeader.bmp",
+      "allowElevation": false
+    },
+    "npmRebuild": false,
+    "portable": {
+      "artifactName": "WALLET-${arch}-Portable.${ext}"
+    }
+  },
+  "author": "GOST",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "module": "wallet-core",
+  "authentication": "deferred",
+  "database": "postgresql",
+  "ledger": "implemented",
+  "payments": "implemented",
+  "idempotency": "implemented",
+  "concurrencyTests": "pass",
+  "securityTests": "pass",
+  "build": "pass",
+  "executedAt": "2026-08-31T00:00:00.000Z",
+  "metrics": {
+    "ledgerInvariantEnforced": true,
+    "overspendProtectionVerified": true,
+    "bidirectionalDeadlockPrevented": true,
+    "idempotencyRaceVerified": true,
+    "refundCeilingEnforced": true,
+    "webhookSsrfProtected": true,
+    "apiSecretHashedOnly": true
+  }
+}

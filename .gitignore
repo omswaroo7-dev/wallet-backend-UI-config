@@ -1,0 +1,18 @@
+node_modules/
+dist/
+guardian/dist/
+.wallet-runtime/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.log
+.env
+.env.local
+.env.*.local
+*.zip
+.DS_Store
+desktop-dist/
+Wallet GGUF/*.gguf
+!Wallet GGUF/model-manifest.json
+.build-cache/

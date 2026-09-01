@@ -1,0 +1,924 @@
+{
+  "version": 1,
+  "base": "USD",
+  "currencies": [
+    {
+      "code": "AFN",
+      "name": "Afghan Afghani",
+      "symbol": "؋",
+      "providerSupported": true
+    },
+    {
+      "code": "ALL",
+      "name": "Albanian Lek",
+      "symbol": "L",
+      "providerSupported": true
+    },
+    {
+      "code": "DZD",
+      "name": "Algerian Dinar",
+      "symbol": "د.ج",
+      "providerSupported": true
+    },
+    {
+      "code": "AOA",
+      "name": "Angolan Kwanza",
+      "symbol": "Kz",
+      "providerSupported": true
+    },
+    {
+      "code": "ARS",
+      "name": "Argentine Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "AMD",
+      "name": "Armenian Dram",
+      "symbol": "֏",
+      "providerSupported": true
+    },
+    {
+      "code": "AWG",
+      "name": "Aruban Florin",
+      "symbol": "ƒ",
+      "providerSupported": true
+    },
+    {
+      "code": "AUD",
+      "name": "Australian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "AZN",
+      "name": "Azerbaijani Manat",
+      "symbol": "₼",
+      "providerSupported": true
+    },
+    {
+      "code": "BSD",
+      "name": "Bahamian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "BHD",
+      "name": "Bahraini Dinar",
+      "symbol": ".د.ب",
+      "providerSupported": true
+    },
+    {
+      "code": "BDT",
+      "name": "Bangladeshi Taka",
+      "symbol": "৳",
+      "providerSupported": true
+    },
+    {
+      "code": "BBD",
+      "name": "Barbadian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "BYN",
+      "name": "Belarusian Ruble",
+      "symbol": "Br",
+      "providerSupported": true
+    },
+    {
+      "code": "BZD",
+      "name": "Belize Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "BMD",
+      "name": "Bermudian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "BTN",
+      "name": "Bhutanese Ngultrum",
+      "symbol": "Nu.",
+      "providerSupported": true
+    },
+    {
+      "code": "BOB",
+      "name": "Bolivian Boliviano",
+      "symbol": "Bs.",
+      "providerSupported": true
+    },
+    {
+      "code": "BAM",
+      "name": "Bosnia and Herzegovina Convertible Mark",
+      "symbol": "KM",
+      "providerSupported": true
+    },
+    {
+      "code": "BWP",
+      "name": "Botswana Pula",
+      "symbol": "P",
+      "providerSupported": true
+    },
+    {
+      "code": "BRL",
+      "name": "Brazilian Real",
+      "symbol": "R$",
+      "providerSupported": true
+    },
+    {
+      "code": "GBP",
+      "name": "British Pound Sterling",
+      "symbol": "£",
+      "providerSupported": true
+    },
+    {
+      "code": "BND",
+      "name": "Brunei Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "BGN",
+      "name": "Bulgarian Lev",
+      "symbol": "лв",
+      "providerSupported": true
+    },
+    {
+      "code": "BIF",
+      "name": "Burundian Franc",
+      "symbol": "FBu",
+      "providerSupported": true
+    },
+    {
+      "code": "CVE",
+      "name": "Cabo Verdean Escudo",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "KHR",
+      "name": "Cambodian Riel",
+      "symbol": "៛",
+      "providerSupported": true
+    },
+    {
+      "code": "CAD",
+      "name": "Canadian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "KYD",
+      "name": "Cayman Islands Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "XAF",
+      "name": "Central African CFA Franc",
+      "symbol": "FCFA",
+      "providerSupported": true
+    },
+    {
+      "code": "XPF",
+      "name": "CFP Franc",
+      "symbol": "₣",
+      "providerSupported": true
+    },
+    {
+      "code": "CLP",
+      "name": "Chilean Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "CNY",
+      "name": "Chinese Yuan",
+      "symbol": "¥",
+      "providerSupported": true
+    },
+    {
+      "code": "COP",
+      "name": "Colombian Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "KMF",
+      "name": "Comorian Franc",
+      "symbol": "CF",
+      "providerSupported": true
+    },
+    {
+      "code": "CDF",
+      "name": "Congolese Franc",
+      "symbol": "FC",
+      "providerSupported": true
+    },
+    {
+      "code": "CRC",
+      "name": "Costa Rican Colón",
+      "symbol": "₡",
+      "providerSupported": true
+    },
+    {
+      "code": "CUP",
+      "name": "Cuban Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "CZK",
+      "name": "Czech Koruna",
+      "symbol": "Kč",
+      "providerSupported": true
+    },
+    {
+      "code": "DKK",
+      "name": "Danish Krone",
+      "symbol": "kr",
+      "providerSupported": true
+    },
+    {
+      "code": "DJF",
+      "name": "Djiboutian Franc",
+      "symbol": "Fdj",
+      "providerSupported": true
+    },
+    {
+      "code": "DOP",
+      "name": "Dominican Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "XCD",
+      "name": "East Caribbean Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "EGP",
+      "name": "Egyptian Pound",
+      "symbol": "E£",
+      "providerSupported": true
+    },
+    {
+      "code": "ERN",
+      "name": "Eritrean Nakfa",
+      "symbol": "Nfk",
+      "providerSupported": true
+    },
+    {
+      "code": "ETB",
+      "name": "Ethiopian Birr",
+      "symbol": "Br",
+      "providerSupported": true
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€",
+      "providerSupported": true
+    },
+    {
+      "code": "FKP",
+      "name": "Falkland Islands Pound",
+      "symbol": "£",
+      "providerSupported": true
+    },
+    {
+      "code": "FJD",
+      "name": "Fijian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "GMD",
+      "name": "Gambian Dalasi",
+      "symbol": "D",
+      "providerSupported": true
+    },
+    {
+      "code": "GEL",
+      "name": "Georgian Lari",
+      "symbol": "₾",
+      "providerSupported": true
+    },
+    {
+      "code": "GHS",
+      "name": "Ghanaian Cedi",
+      "symbol": "₵",
+      "providerSupported": true
+    },
+    {
+      "code": "GIP",
+      "name": "Gibraltar Pound",
+      "symbol": "£",
+      "providerSupported": true
+    },
+    {
+      "code": "GTQ",
+      "name": "Guatemalan Quetzal",
+      "symbol": "Q",
+      "providerSupported": true
+    },
+    {
+      "code": "GNF",
+      "name": "Guinean Franc",
+      "symbol": "FG",
+      "providerSupported": true
+    },
+    {
+      "code": "GYD",
+      "name": "Guyanese Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "HTG",
+      "name": "Haitian Gourde",
+      "symbol": "G",
+      "providerSupported": true
+    },
+    {
+      "code": "HNL",
+      "name": "Honduran Lempira",
+      "symbol": "L",
+      "providerSupported": true
+    },
+    {
+      "code": "HKD",
+      "name": "Hong Kong Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "HUF",
+      "name": "Hungarian Forint",
+      "symbol": "Ft",
+      "providerSupported": true
+    },
+    {
+      "code": "ISK",
+      "name": "Icelandic Króna",
+      "symbol": "kr",
+      "providerSupported": true
+    },
+    {
+      "code": "INR",
+      "name": "Indian Rupee",
+      "symbol": "₹",
+      "providerSupported": true
+    },
+    {
+      "code": "IDR",
+      "name": "Indonesian Rupiah",
+      "symbol": "Rp",
+      "providerSupported": true
+    },
+    {
+      "code": "IRR",
+      "name": "Iranian Rial",
+      "symbol": "﷼",
+      "providerSupported": true
+    },
+    {
+      "code": "IQD",
+      "name": "Iraqi Dinar",
+      "symbol": "د.ع",
+      "providerSupported": true
+    },
+    {
+      "code": "ILS",
+      "name": "Israeli New Shekel",
+      "symbol": "₪",
+      "providerSupported": true
+    },
+    {
+      "code": "JMD",
+      "name": "Jamaican Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "JPY",
+      "name": "Japanese Yen",
+      "symbol": "¥",
+      "providerSupported": true
+    },
+    {
+      "code": "JOD",
+      "name": "Jordanian Dinar",
+      "symbol": "د.ا",
+      "providerSupported": true
+    },
+    {
+      "code": "KZT",
+      "name": "Kazakhstani Tenge",
+      "symbol": "₸",
+      "providerSupported": true
+    },
+    {
+      "code": "KES",
+      "name": "Kenyan Shilling",
+      "symbol": "KSh",
+      "providerSupported": true
+    },
+    {
+      "code": "KWD",
+      "name": "Kuwaiti Dinar",
+      "symbol": "د.ك",
+      "providerSupported": true
+    },
+    {
+      "code": "KGS",
+      "name": "Kyrgyzstani Som",
+      "symbol": "сом",
+      "providerSupported": true
+    },
+    {
+      "code": "LAK",
+      "name": "Lao Kip",
+      "symbol": "₭",
+      "providerSupported": true
+    },
+    {
+      "code": "LBP",
+      "name": "Lebanese Pound",
+      "symbol": "ل.ل",
+      "providerSupported": true
+    },
+    {
+      "code": "LSL",
+      "name": "Lesotho Loti",
+      "symbol": "L",
+      "providerSupported": true
+    },
+    {
+      "code": "LRD",
+      "name": "Liberian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "LYD",
+      "name": "Libyan Dinar",
+      "symbol": "د.ل",
+      "providerSupported": true
+    },
+    {
+      "code": "MOP",
+      "name": "Macanese Pataca",
+      "symbol": "MOP$",
+      "providerSupported": true
+    },
+    {
+      "code": "MKD",
+      "name": "Macedonian Denar",
+      "symbol": "ден",
+      "providerSupported": true
+    },
+    {
+      "code": "MGA",
+      "name": "Malagasy Ariary",
+      "symbol": "Ar",
+      "providerSupported": true
+    },
+    {
+      "code": "MWK",
+      "name": "Malawian Kwacha",
+      "symbol": "MK",
+      "providerSupported": true
+    },
+    {
+      "code": "MYR",
+      "name": "Malaysian Ringgit",
+      "symbol": "RM",
+      "providerSupported": true
+    },
+    {
+      "code": "MVR",
+      "name": "Maldivian Rufiyaat",
+      "symbol": "Rf",
+      "providerSupported": true
+    },
+    {
+      "code": "MRU",
+      "name": "Mauritanian Ouguiya",
+      "symbol": "UM",
+      "providerSupported": true
+    },
+    {
+      "code": "MUR",
+      "name": "Mauritian Rupee",
+      "symbol": "₨",
+      "providerSupported": true
+    },
+    {
+      "code": "MXN",
+      "name": "Mexican Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "MDL",
+      "name": "Moldovan Leu",
+      "symbol": "L",
+      "providerSupported": true
+    },
+    {
+      "code": "MNT",
+      "name": "Mongolian Tögrög",
+      "symbol": "₮",
+      "providerSupported": true
+    },
+    {
+      "code": "MAD",
+      "name": "Moroccan Dirham",
+      "symbol": "د.م.",
+      "providerSupported": true
+    },
+    {
+      "code": "MZN",
+      "name": "Mozambican Metical",
+      "symbol": "MT",
+      "providerSupported": true
+    },
+    {
+      "code": "MMK",
+      "name": "Myanmar Kyat",
+      "symbol": "K",
+      "providerSupported": true
+    },
+    {
+      "code": "NAD",
+      "name": "Namibian Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "NPR",
+      "name": "Nepalese Rupee",
+      "symbol": "₨",
+      "providerSupported": true
+    },
+    {
+      "code": "ANG",
+      "name": "Netherlands Antillean Guilder",
+      "symbol": "ƒ",
+      "providerSupported": true
+    },
+    {
+      "code": "TWD",
+      "name": "New Taiwan Dollar",
+      "symbol": "NT$",
+      "providerSupported": true
+    },
+    {
+      "code": "NZD",
+      "name": "New Zealand Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "NIO",
+      "name": "Nicaraguan Córdoba",
+      "symbol": "C$",
+      "providerSupported": true
+    },
+    {
+      "code": "NGN",
+      "name": "Nigerian Naira",
+      "symbol": "₦",
+      "providerSupported": true
+    },
+    {
+      "code": "KPW",
+      "name": "North Korean Won",
+      "symbol": "₩",
+      "providerSupported": false
+    },
+    {
+      "code": "NOK",
+      "name": "Norwegian Krone",
+      "symbol": "kr",
+      "providerSupported": true
+    },
+    {
+      "code": "OMR",
+      "name": "Omani Rial",
+      "symbol": "ر.ع.",
+      "providerSupported": true
+    },
+    {
+      "code": "PKR",
+      "name": "Pakistani Rupee",
+      "symbol": "₨",
+      "providerSupported": true
+    },
+    {
+      "code": "PAB",
+      "name": "Panamanian Balboa",
+      "symbol": "B/.",
+      "providerSupported": true
+    },
+    {
+      "code": "PGK",
+      "name": "Papua New Guinean Kina",
+      "symbol": "K",
+      "providerSupported": true
+    },
+    {
+      "code": "PYG",
+      "name": "Paraguayan Guaraní",
+      "symbol": "₲",
+      "providerSupported": true
+    },
+    {
+      "code": "PEN",
+      "name": "Peruvian Sol",
+      "symbol": "S/.",
+      "providerSupported": true
+    },
+    {
+      "code": "PHP",
+      "name": "Philippine Peso",
+      "symbol": "₱",
+      "providerSupported": true
+    },
+    {
+      "code": "PLN",
+      "name": "Polish Złoty",
+      "symbol": "zł",
+      "providerSupported": true
+    },
+    {
+      "code": "QAR",
+      "name": "Qatari Riyal",
+      "symbol": "ر.ق",
+      "providerSupported": true
+    },
+    {
+      "code": "RON",
+      "name": "Romanian Leu",
+      "symbol": "lei",
+      "providerSupported": true
+    },
+    {
+      "code": "RUB",
+      "name": "Russian Ruble",
+      "symbol": "₽",
+      "providerSupported": true
+    },
+    {
+      "code": "RWF",
+      "name": "Rwandan Franc",
+      "symbol": "FRw",
+      "providerSupported": true
+    },
+    {
+      "code": "SHP",
+      "name": "Saint Helena Pound",
+      "symbol": "£",
+      "providerSupported": true
+    },
+    {
+      "code": "WST",
+      "name": "Samoan Tālā",
+      "symbol": "WS$",
+      "providerSupported": true
+    },
+    {
+      "code": "STN",
+      "name": "São Tomé and Príncipe Dobra",
+      "symbol": "Db",
+      "providerSupported": true
+    },
+    {
+      "code": "SAR",
+      "name": "Saudi Riyal",
+      "symbol": "ر.س",
+      "providerSupported": true
+    },
+    {
+      "code": "RSD",
+      "name": "Serbian Dinar",
+      "symbol": "дин.",
+      "providerSupported": true
+    },
+    {
+      "code": "SCR",
+      "name": "Seychellois Rupee",
+      "symbol": "₨",
+      "providerSupported": true
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leonean Leone",
+      "symbol": "Le",
+      "providerSupported": true
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "SBD",
+      "name": "Solomon Islands Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "SOS",
+      "name": "Somali Shilling",
+      "symbol": "Sh.So.",
+      "providerSupported": true
+    },
+    {
+      "code": "ZAR",
+      "name": "South African Rand",
+      "symbol": "R",
+      "providerSupported": true
+    },
+    {
+      "code": "KRW",
+      "name": "South Korean Won",
+      "symbol": "₩",
+      "providerSupported": true
+    },
+    {
+      "code": "SSP",
+      "name": "South Sudanese Pound",
+      "symbol": "SSP",
+      "providerSupported": true
+    },
+    {
+      "code": "LKR",
+      "name": "Sri Lankan Rupee",
+      "symbol": "₨",
+      "providerSupported": true
+    },
+    {
+      "code": "SDG",
+      "name": "Sudanese Pound",
+      "symbol": "ج.س.",
+      "providerSupported": true
+    },
+    {
+      "code": "SRD",
+      "name": "Surinamese Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "SEK",
+      "name": "Swedish Krona",
+      "symbol": "kr",
+      "providerSupported": true
+    },
+    {
+      "code": "CHF",
+      "name": "Swiss Franc",
+      "symbol": "CHF",
+      "providerSupported": true
+    },
+    {
+      "code": "SYP",
+      "name": "Syrian Pound",
+      "symbol": "ل.س",
+      "providerSupported": true
+    },
+    {
+      "code": "TJS",
+      "name": "Tajikistani Somoni",
+      "symbol": "ЅМ",
+      "providerSupported": true
+    },
+    {
+      "code": "TZS",
+      "name": "Tanzanian Shilling",
+      "symbol": "TSh",
+      "providerSupported": true
+    },
+    {
+      "code": "THB",
+      "name": "Thai Baht",
+      "symbol": "฿",
+      "providerSupported": true
+    },
+    {
+      "code": "TOP",
+      "name": "Tongan Paʻanga",
+      "symbol": "T$",
+      "providerSupported": true
+    },
+    {
+      "code": "TTD",
+      "name": "Trinidad and Tobago Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "TND",
+      "name": "Tunisian Dinar",
+      "symbol": "د.ت",
+      "providerSupported": true
+    },
+    {
+      "code": "TRY",
+      "name": "Turkish Lira",
+      "symbol": "₺",
+      "providerSupported": true
+    },
+    {
+      "code": "TMT",
+      "name": "Turkmenistani Manat",
+      "symbol": "T",
+      "providerSupported": true
+    },
+    {
+      "code": "UGX",
+      "name": "Ugandan Shilling",
+      "symbol": "USh",
+      "providerSupported": true
+    },
+    {
+      "code": "UAH",
+      "name": "Ukrainian Hryvnia",
+      "symbol": "₴",
+      "providerSupported": true
+    },
+    {
+      "code": "AED",
+      "name": "United Arab Emirates Dirham",
+      "symbol": "د.إ",
+      "providerSupported": true
+    },
+    {
+      "code": "USD",
+      "name": "United States Dollar",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "UYU",
+      "name": "Uruguayan Peso",
+      "symbol": "$",
+      "providerSupported": true
+    },
+    {
+      "code": "UZS",
+      "name": "Uzbekistani Soʻm",
+      "symbol": "soʻm",
+      "providerSupported": true
+    },
+    {
+      "code": "VUV",
+      "name": "Vanuatu Vatu",
+      "symbol": "VT",
+      "providerSupported": true
+    },
+    {
+      "code": "VES",
+      "name": "Venezuelan Bolívar Soberano",
+      "symbol": "Bs.S",
+      "providerSupported": true
+    },
+    {
+      "code": "VND",
+      "name": "Vietnamese Đồng",
+      "symbol": "₫",
+      "providerSupported": true
+    },
+    {
+      "code": "XOF",
+      "name": "West African CFA Franc",
+      "symbol": "CFA",
+      "providerSupported": true
+    },
+    {
+      "code": "YER",
+      "name": "Yemeni Rial",
+      "symbol": "﷼",
+      "providerSupported": true
+    },
+    {
+      "code": "ZMW",
+      "name": "Zambian Kwacha",
+      "symbol": "ZK",
+      "providerSupported": true
+    },
+    {
+      "code": "ZWG",
+      "name": "Zimbabwean Gold",
+      "symbol": "ZiG",
+      "providerSupported": true
+    }
+  ]
+}

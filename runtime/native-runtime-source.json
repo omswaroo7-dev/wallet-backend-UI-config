@@ -1,0 +1,9 @@
+{
+  "provider": "llama.cpp",
+  "release": "b10635",
+  "platform": "win32-x64-cpu",
+  "archive": "llama-b10635-bin-win-cpu-x64.zip",
+  "url": "https://github.com/ggml-org/llama.cpp/releases/download/b10635/llama-b10635-bin-win-cpu-x64.zip",
+  "sha256": "cf666825d883eb61ad91a6fc69310cde21c047f5a97f6cbc7d7234bb412f2d99",
+  "requiredExecutable": "llama-server.exe"
+}

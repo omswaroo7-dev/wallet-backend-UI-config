@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "auditedAt": "2026-08-31T00:00:00.000Z",
+  "description": "Compatibility matrix comparing WALLET UI API surface expectations against WALLET Core Fastify backend endpoints.",
+  "surfaces": [
+    {
+      "uiSurface": "User Profile & Session",
+      "apiEndpoint": "GET /api/v1/me",
+      "requestShape": "none",
+      "responseShape": "{ userId: string, accountId: string, email: string, fullName: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Home & Wallet Summary",
+      "apiEndpoint": "GET /api/v1/wallet",
+      "requestShape": "none",
+      "responseShape": "{ walletId: string, currency: string, availableBalanceMinor: number, pendingBalanceMinor: number, reservedBalanceMinor: number }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Activity & Transactions",
+      "apiEndpoint": "GET /api/v1/transactions",
+      "requestShape": "QueryParams: { limit?: number, cursor?: string, status?: string }",
+      "responseShape": "{ data: Transaction[], nextCursor?: string, hasMore: boolean }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Send Money - Recipient Resolution",
+      "apiEndpoint": "POST /api/v1/recipients/resolve",
+      "requestShape": "{ query: string }",
+      "responseShape": "{ recipientId: string, displayName: string, identifierMasked: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Send Money - Payment Quote",
+      "apiEndpoint": "POST /api/v1/payments/quote",
+      "requestShape": "{ recipientId: string, amountMinor: number, currency: string }",
+      "responseShape": "{ quoteId: string, amountMinor: number, feeMinor: number, totalMinor: number, currency: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Send Money - Payment Submission",
+      "apiEndpoint": "POST /api/v1/payments",
+      "requestShape": "Header: Idempotency-Key. Body: { recipientId: string, amountMinor: number, currency: string }",
+      "responseShape": "{ paymentId: string, transactionId: string, status: string, amountMinor: number, currency: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Merchant Checkout - Order Capture",
+      "apiEndpoint": "POST /api/v1/orders/:id/capture",
+      "requestShape": "Header: Idempotency-Key",
+      "responseShape": "{ orderId: string, paymentId: string, status: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Review & Funds Center - Refunds",
+      "apiEndpoint": "POST /api/v1/refunds",
+      "requestShape": "Header: Idempotency-Key. Body: { paymentId: string, amountMinor: number, reason?: string }",
+      "responseShape": "{ refundId: string, paymentId: string, amountMinor: number, status: string }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Developer Center - API Credentials",
+      "apiEndpoint": "GET /api/v1/developer/credentials",
+      "requestShape": "none",
+      "responseShape": "{ data: ApiCredential[] }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Developer Center - Webhooks",
+      "apiEndpoint": "GET /api/v1/webhooks",
+      "requestShape": "none",
+      "responseShape": "{ data: WebhookEndpoint[] }",
+      "backendStatus": "IMPLEMENTED",
+      "frontendWiringStatus": "IMPLEMENTED"
+    },
+    {
+      "uiSurface": "Mobile / Email OTP Verification",
+      "apiEndpoint": "N/A - Future Auth Gateway",
+      "requestShape": "N/A",
+      "responseShape": "N/A",
+      "backendStatus": "DEFERRED",
+      "frontendWiringStatus": "DEFERRED"
+    }
+  ]
+}

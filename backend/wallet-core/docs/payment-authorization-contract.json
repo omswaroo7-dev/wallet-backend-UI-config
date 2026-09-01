@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "description": "Integration contract for short-lived single-use payment authorization grants passed from future Auth/OTP modules.",
+  "grantSchema": {
+    "grantId": "grant_...",
+    "paymentIntentId": "pay_...",
+    "subjectId": "usr_...",
+    "purpose": "payment_execution",
+    "assuranceLevel": 2,
+    "issuedAt": "2026-08-31T00:00:00.000Z",
+    "expiresAt": "2026-08-31T00:05:00.000Z",
+    "singleUse": true
+  },
+  "invariants": [
+    "A grant for Payment A CANNOT authorize Payment B.",
+    "Expired grants MUST be rejected automatically.",
+    "A single-use grant CANNOT be replayed after submission."
+  ]
+}

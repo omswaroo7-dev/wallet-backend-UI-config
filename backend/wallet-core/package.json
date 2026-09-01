@@ -1,0 +1,36 @@
+{
+  "name": "@wallet/core-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WALLET Core Payments and Double-Entry Ledger Backend",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "node --import tsx/esm src/server.ts",
+    "start": "node dist/server.js",
+    "console": "node --import tsx/esm src/cli/wallet-console.ts",
+    "cli": "node --import tsx/esm src/cli/wallet-console.ts",
+    "migrate": "node --import tsx/esm src/db/migrate.ts",
+    "seed:test": "node --import tsx/esm src/db/seed.ts",
+    "reconcile": "node --import tsx/esm src/db/reconcile.ts",
+    "test": "vitest run",
+    "test:concurrency": "vitest run tests/concurrency.test.ts",
+    "test:security": "vitest run tests/security.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

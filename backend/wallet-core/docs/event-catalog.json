@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "events": [
+    { "name": "payment.completed", "version": "1.0.0", "producer": "PaymentEngine", "containsSensitiveData": false },
+    { "name": "payment.failed", "version": "1.0.0", "producer": "PaymentEngine", "containsSensitiveData": false },
+    { "name": "payment.refunded", "version": "1.0.0", "producer": "RefundService", "containsSensitiveData": false },
+    { "name": "subscription.renewed", "version": "1.0.0", "producer": "OutboxSchedulerWorker", "containsSensitiveData": false },
+    { "name": "webhook.delivery.failed", "version": "1.0.0", "producer": "WebhookService", "containsSensitiveData": false }
+  ]
+}

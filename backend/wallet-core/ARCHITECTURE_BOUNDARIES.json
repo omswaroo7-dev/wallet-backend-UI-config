@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "boundaries": [
+    {
+      "domain": "Wallet Core (Module 1)",
+      "owns": [
+        "users",
+        "accounts",
+        "wallets",
+        "ledger_accounts",
+        "transactions",
+        "ledger_entries",
+        "payment_intents",
+        "payment_authorizations",
+        "money_requests",
+        "payment_methods",
+        "orders",
+        "refunds",
+        "reversals",
+        "products",
+        "plans",
+        "subscriptions",
+        "invoices",
+        "disputes",
+        "api_clients",
+        "api_credentials",
+        "idempotency_keys",
+        "webhook_endpoints",
+        "webhook_deliveries",
+        "audit_events",
+        "outbox_events"
+      ],
+      "prohibitedActions": [
+        "Directly handling raw OTPs/passwords",
+        "Exposing plain text API secrets after creation"
+      ]
+    },
+    {
+      "domain": "Mobile OTP (Module 2)",
+      "owns": ["SMS dispatch", "Phone OTP generation", "Phone verification state"],
+      "prohibitedActions": ["Direct write access to PostgreSQL ledger tables"]
+    },
+    {
+      "domain": "Gmail OTP (Module 3)",
+      "owns": ["Email dispatch", "Email OTP generation", "Email verification state"],
+      "prohibitedActions": ["Direct write access to PostgreSQL ledger tables"]
+    },
+    {
+      "domain": "API Gateway",
+      "owns": ["Edge rate limiting", "TLS termination", "Trusted ActorContext construction"],
+      "prohibitedActions": ["Bypassing PaymentEngine state machine"]
+    },
+    {
+      "domain": "Wallet AI & Guardian",
+      "owns": ["Local research", "Merchant categorization", "Spending analytics", "User UI insights"],
+      "prohibitedActions": ["Direct write access to PostgreSQL balances or ledger tables"]
+    }
+  ]
+}

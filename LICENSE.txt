@@ -1,0 +1,62 @@
+WALLET END USER LICENSE AGREEMENT
+Developed by GOST
+
+IMPORTANT: Please read this End User License Agreement ("Agreement") before installing or using WALLET. By selecting "I accept" in the installer and installing WALLET, you agree to this Agreement. If you do not agree, do not install or use WALLET.
+
+1. LICENSE GRANT
+Subject to this Agreement, GOST grants you a limited, non-exclusive, non-transferable, revocable license to install and use WALLET for your lawful personal or authorized business purposes. WALLET and its software components are licensed, not sold. You may not use WALLET to violate applicable law, interfere with payment systems, bypass security controls, or obtain unauthorized access to accounts, devices, or data.
+
+2. SYSTEM REQUIREMENTS AND SUPPORTED PLATFORM
+WALLET is currently designed for supported 64-bit versions of Microsoft Windows. macOS and Linux are not currently supported. Normal operating-system components, supported hardware drivers, and network connectivity may be required. A system with at least 4 GB of RAM is recommended; actual resource needs vary by enabled features, local data, and any installed local AI model.
+
+3. BACKGROUND OPERATION
+Certain optional WALLET features, including AutoPay scheduling, Guardian monitoring, market monitoring, and local Wallet AI services, may continue operating in the background when enabled. Background operation is performed locally on your device except where network access is required to communicate with authorized WALLET, payment, market-data, research, or other configured services. Background features may use CPU, memory, storage, network connectivity, and battery power. You can disable relevant background features in WALLET settings.
+
+4. AUTOPAY
+When AutoPay is enabled, WALLET may automatically initiate scheduled payment requests according to rules you configure and a valid authorization issued by authoritative WALLET/payment services. You are responsible for reviewing the recipient, amount, currency, schedule, time zone, payment source, and purpose before enabling or changing AutoPay.
+
+Local AutoPay scheduling requires the Windows device to be powered on and the WALLET background service to be running at the required time, unless a future server-side scheduling service is explicitly provided. Device shutdown, sleep or clock changes, network outages, bank or payment-network delays, unavailable services, insufficient funds, expired or revoked authorization, recipient restrictions, or other conditions may prevent or delay a scheduled payment. WALLET does not guarantee that any scheduled payment will complete at a particular time.
+
+The local scheduler is not the financial authority. It determines when a configured rule is due and requests execution from authorized WALLET/payment services. Authoritative services determine whether a payment is allowed, processed, settled, reversed, refunded, or rejected. WALLET does not locally create money, settle a ledger, or manufacture transaction success.
+
+5. LOCAL AI AND GUARDIAN
+Wallet AI may use a locally stored GGUF model and local processing. Local AI output can be incomplete, inaccurate, or unsuitable for a particular decision and should not be treated as authoritative financial, legal, investment, tax, security, or payment-status information. Guardian may analyze transaction and merchant information, detect patterns, and provide local insights. Guardian is not the authoritative ledger and does not settle payments.
+
+Financial transaction state is determined by authoritative WALLET/payment services. Security and payment controls are enforced outside the replaceable AI model so changing a local GGUF model does not grant financial authority.
+
+6. NETWORK AND THIRD-PARTY SERVICES
+Some WALLET functions require network access and may depend on financial institutions, payment networks, market-data providers, merchant websites, research sources, or other third-party services. These services may be unavailable, delayed, restricted, or changed without notice. WALLET may display information supplied by those services but does not control their availability or decisions.
+
+7. SECURITY AND AUTHENTICATION
+WALLET is designed so Wallet AI is not intentionally provided with raw PINs, passwords, one-time passwords, card security codes, or similar authentication secrets. Authentication secrets should be entered only into trusted WALLET security interfaces. No software can be guaranteed completely secure. You are responsible for protecting your Windows account, device, credentials, payment methods, and access to WALLET.
+
+8. PRIVACY AND LOCAL DATA
+WALLET includes a Privacy Center describing available privacy controls. Local features may store application data needed for functionality, including themes, receipts and evidence metadata, Guardian intelligence, AutoPay rules and occurrence history, notification preferences, monthly archive metadata, and Wallet AI model metadata. Certain operations require communication with authorized backend or data services and therefore do not remain exclusively local. You should review WALLET privacy controls before using optional analytics, research, monitoring, or background features.
+
+9. MARKET AND INVESTMENT INFORMATION
+If market or investment-related features are available, market information may be delayed, incomplete, or unavailable. Wallet AI and Guardian analysis is informational only and does not guarantee investment outcomes, price accuracy, or profit. You remain responsible for investment and financial decisions and for obtaining professional advice where appropriate.
+
+10. USER RESPONSIBILITIES
+You are responsible for verifying recipients, payment addresses, amounts, currencies, schedules, payment sources, AutoPay rules, imported evidence, and other instructions before authorization. Do not rely on WALLET to recover a payment sent to the wrong recipient. Keep your device software and security protections reasonably current and promptly review unusual account or payment activity.
+
+11. AVAILABILITY, UPDATES, AND CHANGES
+WALLET features may change, be corrected, suspended, or discontinued. Updates may be necessary for security, compatibility, payment-service requirements, or functionality. GOST does not guarantee uninterrupted availability of WALLET or any third-party service. Local background features may stop when Windows, WALLET, the device, or required network connectivity is unavailable.
+
+12. TERMINATION
+This license terminates if you materially violate this Agreement. Upon termination, you must stop using WALLET and uninstall it, subject to any rights you may have under applicable law. Termination of this software license does not by itself cancel obligations, payment authorizations, disputes, refunds, or other relationships governed by authoritative financial services; those must be handled through the relevant service and WALLET controls.
+
+13. DISCLAIMER OF WARRANTIES
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WALLET IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF UNINTERRUPTED OR ERROR-FREE OPERATION, FITNESS FOR A PARTICULAR PURPOSE, OR GUARANTEED PAYMENT, AUTOPAY, MARKET, AI, OR NETWORK OUTCOMES. NOTHING IN THIS AGREEMENT EXCLUDES WARRANTIES OR CONSUMER RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED.
+
+14. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, GOST WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL LOSS ARISING FROM USE OF WALLET, INCLUDING LOSS CAUSED BY DEVICE UNAVAILABILITY, NETWORK OR PAYMENT-SERVICE DELAYS, USER-CONFIGURED AUTOPAY RULES, THIRD-PARTY SERVICES, OR RELIANCE ON LOCAL AI OUTPUT. THIS SECTION DOES NOT LIMIT LIABILITY THAT CANNOT LAWFULLY BE LIMITED.
+
+15. GOVERNING TERMS
+Applicable law, mandatory consumer protections, and any release-specific terms provided by GOST govern this Agreement. Nothing in this Agreement is intended to waive rights that cannot lawfully be waived. This Agreement should be reviewed by qualified legal counsel before public commercial release and is not jurisdiction-specific legal advice.
+
+16. PUBLISHER AND CONTACT
+Publisher/Developer: GOST
+Product: WALLET
+Support and contact channels, when configured for a public release, will be available through WALLET's Support Center or official GOST release materials. No legal or physical address is represented by this Agreement.
+
+END OF AGREEMENT

@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: WALLET Core Payments & Ledger API
+  version: 1.0.0
+  description: Authoritative OpenAPI 3.0 specification for WALLET Core Backend (Module 1).
+paths:
+  /health:
+    get:
+      summary: Process Health Check
+      responses:
+        '200':
+          description: Process alive
+  /ready:
+    get:
+      summary: Infrastructure Readiness Check
+      responses:
+        '200':
+          description: PostgreSQL ready
+        '503':
+          description: Infrastructure unavailable
+  /api/v1/wallet:
+    get:
+      summary: Retrieve Wallet Summary & Balance
+      responses:
+        '200':
+          description: Wallet summary
+  /api/v1/transactions:
+    get:
+      summary: List Wallet Transactions with Cursor Pagination
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: cursor
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Transactions list
+  /api/v1/payments:
+    post:
+      summary: Submit Payment (Idempotent)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipientId, amountMinor, currency]
+              properties:
+                recipientId:
+                  type: string
+                amountMinor:
+                  type: integer
+                currency:
+                  type: string
+      responses:
+        '200':
+          description: Payment execution result
+        '400':
+          description: Insufficient funds or invalid request
+        '409':
+          description: Idempotency payload mismatch or concurrent request
+  /api/v1/orders:
+    post:
+      summary: Create Merchant Order
+      responses:
+        '200':
+          description: Order created
+  /api/v1/orders/{id}/capture:
+    post:
+      summary: Capture Authorized Order (Idempotent)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order captured
+  /api/v1/refunds:
+    post:
+      summary: Refund Payment (Idempotent)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Refund completed
+  /api/v1/developer/credentials:
+    get:
+      summary: List Developer API Credentials
+      responses:
+        '200':
+          description: Credentials list
+    post:
+      summary: Create Developer API Credential
+      responses:
+        '200':
+          description: Credential created with one-time plaintext secret
+  /api/v1/webhooks:
+    get:
+      summary: List Webhook Endpoints
+      responses:
+        '200':
+          description: Webhooks list
+    post:
+      summary: Register Webhook Endpoint (SSRF Protected)
+      responses:
+        '200':
+          description: Endpoint registered
+        '400':
+          description: Unsafe URL or invalid request

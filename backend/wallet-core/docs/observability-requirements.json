@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "status": "PRODUCTION_IMPLEMENTATION_DEFERRED",
+  "metrics": [
+    "http_request_duration_seconds",
+    "db_pool_active_connections",
+    "ledger_reconciliation_mismatches_total",
+    "webhook_delivery_failures_total",
+    "outbox_backlog_count"
+  ]
+}

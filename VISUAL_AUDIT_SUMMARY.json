@@ -1,0 +1,27 @@
+{
+  "renderer": "browser",
+  "screensCaptured": 90,
+  "defectsFound": 6,
+  "defectsFixed": 6,
+  "afterScreenshotsVerified": true,
+  "secondPassCompleted": true,
+  "profileScroll": "pass",
+  "settingsScroll": "pass",
+  "marketUp": "pass",
+  "marketDown": "pass",
+  "marketFlat": "pass",
+  "marketPeaksTroughs": "pass",
+  "marketTooltip": "pass",
+  "marketComparison": "pass",
+  "autoPay": "pass",
+  "fontStress": "pass",
+  "responsive": "pass",
+  "themeVariants": "pass",
+  "privacyVisualScan": "pass",
+  "electronGui": "not_executed_environment_limitation",
+  "installerGui": "not_executed_environment_limitation",
+  "notes": [
+    "Market fixtures are visual-QA-only and explicitly labeled as not live.",
+    "Actual Wallet AI market integration was also verified with Playwright-intercepted Yahoo fixture responses."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "modelFile": "wallet-model.gguf",
+  "format": "GGUF",
+  "compatibility": "wallet-ai",
+  "sha256": null,
+  "contextLength": 2048,
+  "minimumRuntimeVersion": "1.0.0",
+  "enabled": false
+}

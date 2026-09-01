@@ -1,0 +1,21 @@
+{
+  "platformTarget": "win32-x64",
+  "electron": "bundled-runtime",
+  "node": "bundled-by-electron",
+  "guardian": "compiled-javascript-bundled",
+  "sqlite": "electron-node-built-in",
+  "ggufRuntime": "bundled-llama-cpp-cpu-x64",
+  "rust": "not-required",
+  "cargo": "not-required",
+  "cppCompiler": "build-time-only-for-upstream-llama-cpp",
+  "python": "development-only-not-required-at-runtime",
+  "java": "not-required",
+  "androidSdk": "not-required",
+  "systemNodeRequired": false,
+  "systemNpmRequired": false,
+  "systemPythonRequired": false,
+  "systemRustRequired": false,
+  "systemJavaRequired": false,
+  "systemCompilerRequired": false,
+  "pathLookupRequired": false
+}
